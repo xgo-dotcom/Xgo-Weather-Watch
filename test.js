@@ -11,12 +11,12 @@ function has(s, name) { ok(html.includes(s), name || ("has: " + s.slice(0, 60)))
 function hasnt(s, name) { ok(!html.toLowerCase().includes(s.toLowerCase()), name || ("lacks: " + s)); }
 
 /* files */
-["index.html","icon.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js"]
+["index.html","icon.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js", ".gitignore", "SECURITY.md","SUPPORT.md"]
   .forEach(f => ok(fs.existsSync(path.join(dir, f)), "file exists " + f));
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("All Rights Reserved"), "license ARR");
-ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@mrj101-dotcom"), "codeowners moelzy");
+ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@xgo-dotcom"), "codeowners moelzy");
 ok(fs.readFileSync(path.join(dir,"CONTRIBUTING.md"),"utf8").toLowerCase().includes("ask first"), "contributing ask first");
-ok(readme.includes("9 files"), "readme 9 files");
+ok(readme.includes("18 top-level entries"), "readme 18 top-level entries");
 
 /* identity / style from SpaceX Live Watch */
 has("Xgo Weather Watch", "title name"); has("v1000.0", "version"); has("A$20/month", "price");
@@ -40,7 +40,7 @@ has(".brand>div{position:relative;z-index:2}", "writing above watermark");
 has('aria-hidden="true" title="AI-generated illustration', "watermark honest label");
 has('href="data:image/webp;base64,', "favicon embedded");
 has('src="data:image/webp;base64,', "logo embedded");
-ok((html.match(/data:image\/webp;base64,/g)||[]).length===3, "icon embedded 3x");
+ok((html.match(/data:image\/webp;base64,/g)||[]).length===4, "icon embedded 3x + v4 hero");
 has("icon embedded as base64 data URI", "icon embed comment");
 hasnt('src="icon.webp"', "no external logo ref");
 const iconB64=(html.match(/src="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/)||[])[1]||"";
